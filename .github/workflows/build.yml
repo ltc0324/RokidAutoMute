@@ -20,7 +20,8 @@ jobs:
         with:
           gradle-version: '8.5'
       - name: Unzip source
-        run: unzip -o RokidAutoMute.zip -d src
+        run: |
+          python3 -c "import zipfile, os; z=zipfile.ZipFile('RokidAutoMute.zip'); [ (os.makedirs(os.path.dirname(os.path.join('src', i.filename.replace(chr(92), '/'))), exist_ok=True), open(os.path.join('src', i.filename.replace(chr(92), '/')), 'wb').write(z.read(i))) for i in z.infolist() if not i.filename.replace(chr(92), '/').endswith('/') ]"
       - name: Build Debug APK
         working-directory: src
         run: gradle assembleDebug
